@@ -101,39 +101,6 @@
     d.documentElement.style.setProperty('--slide-time', TIME + 'ms');
     show(0); play();
 
-    /* subtle parallax on rings */
-    var art = d.querySelector('.hero-art');
-    if (art && !reduce && window.matchMedia('(pointer:fine)').matches) {
-      hero.addEventListener('mousemove', function (e) {
-        var x = (e.clientX / window.innerWidth - .5) * 18, y = (e.clientY / window.innerHeight - .5) * 18;
-        art.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      });
-    }
-  }
-
-  /* Focus area tabs */
-  var tabs = d.querySelectorAll('.focus-tab');
-  if (tabs.length) {
-    var panels = d.querySelectorAll('.focus-panel');
-    function select(n, focus) {
-      tabs.forEach(function (t, k) {
-        t.setAttribute('aria-selected', k === n);
-        t.tabIndex = k === n ? 0 : -1;
-        panels[k].classList.toggle('is-active', k === n);
-        if (k === n && focus) t.focus();
-      });
-    }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('click', function () { select(k); });
-      t.addEventListener('mouseenter', function () {
-        if (window.matchMedia('(hover:hover)').matches) select(k);
-      });
-      t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select((k + 1) % tabs.length, true); }
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select((k - 1 + tabs.length) % tabs.length, true); }
-      });
-    });
-    select(0);
   }
 
   /* Contact form (no backend on shared hosting: opens the visitor's email app) */

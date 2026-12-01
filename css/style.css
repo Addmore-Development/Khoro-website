@@ -435,3 +435,7 @@ img.img-failed{opacity:0}
   .reveal{opacity:1;transform:none}
 }
 .about-badge img{width:100%;height:auto}
+
+/* ---------- Photo harmony: one consistent grade across all photography ---------- */
+.hero-bg img,.ph-bg img,.cta-bg img,.why-banner>img,.svc-img img,.tile-img img,.c-img img,.row-photo img,.photo-frame .frame img,.hero-photo .frame img,.contact-photo img{filter:saturate(.94) contrast(1.03) brightness(.98)}
+.hero-photo{aspect-ratio:1/1.1}
